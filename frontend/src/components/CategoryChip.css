@@ -35,7 +35,7 @@ button.category-chip {
     cursor: pointer;
 }
 
-/* 자격증 */
+/* 자격증, 어학 */
 .category-certificate {
     color: #7990F8;
     background: rgba(121, 144, 248, 0.1);
@@ -43,16 +43,6 @@ button.category-chip {
 
 .category-certificate.selected {
     border-color: #7990F8;
-}
-
-/* 어학 */
-.category-language {
-    color: #46CF8B;
-    background: rgba(70, 207, 139, 0.1);
-}
-
-.category-language.selected {
-    border-color: #46CF8B;
 }
 
 /* 면접 */
@@ -75,16 +65,6 @@ button.category-chip {
     border-color: #F1AF75;
 }
 
-/* 직무·기업 탐색 */
-.category-career_exploration {
-    color: #E97CCC;
-    background: rgba(233, 124, 204, 0.1);
-}
-
-.category-career_exploration.selected {
-    border-color: #E97CCC;
-}
-
 /* 대외활동·프로젝트 */
 .category-activity_project {
     color: #E57779;
@@ -95,13 +75,24 @@ button.category-chip {
     border-color: #E57779;
 }
 
-/* 공부 */
+
+/* 전공 공부 */
 .category-study {
+    color: #46CF8B;
+    background: rgba(70, 207, 139, 0.1);
+}
+
+.category-study.selected {
+    border-color: #46CF8B;
+}
+
+/* 기타 공부 */
+.category-others {
     color: #908986;
     background: rgba(144, 137, 134, 0.1);
 }
 
-.category-study.selected {
+.category-others.selected {
     border-color: #908986;
 }
 
