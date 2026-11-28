@@ -196,26 +196,39 @@ function DashboardPage() {
                 trackTaskCompletedCanceled(data);
             }
 
-            setDashboard((prev) => ({
-                ...prev,
-
-                // 달성률 갱신
-                weeklyProgress: data.weeklyProgress,
-                goalProgress: data.goalProgress,
-
-                // 태스크 완료 상태 갱신
-                goals: prev.goals.map((goal) => ({
+            setDashboard((prev) => {
+                // 태스크 완료 상태 업데이트
+                const updatedGoals = prev.goals.map((goal) => ({
                     ...goal,
                     tasks: goal.tasks.map((task) =>
                         task.taskId === data.taskId
-                            ? {
-                                ...task,
-                                isCompleted: data.isCompleted,
-                            }
+                            ? { ...task, isCompleted: data.isCompleted }
                             : task
                     ),
-                })),
-            }));
+                }));
+
+                // 선택한 날짜에 완료된 태스크가 하나라도 있는지 확인
+                const hasCompletedTask = updatedGoals.some((goal) =>
+                    goal.tasks.some((task) => task.isCompleted)
+                );
+
+                // 달성 날짜 업데이트
+                const achievedDates = new Set(prev.achievedDates ?? []);
+
+                if (hasCompletedTask) {
+                    achievedDates.add(prev.selectedDate);
+                } else {
+                    achievedDates.delete(prev.selectedDate);
+                }
+
+                return {
+                    ...prev,
+                    weeklyProgress: data.weeklyProgress,
+                    goalProgress: data.goalProgress,
+                    achievedDates: [...achievedDates],
+                    goals: updatedGoals,
+                };
+            });
         } catch (error) {
             trackApiRequestFailed({
                 requestName: 'task_complete',
@@ -597,6 +610,7 @@ function DashboardPage() {
 
                         <WeekCalendar
                             selectedDate={dashboard.selectedDate}
+                            achievedDates={dashboard.achievedDates ?? []}
                             onSelectDate={handleSelectDate}
                         />
 

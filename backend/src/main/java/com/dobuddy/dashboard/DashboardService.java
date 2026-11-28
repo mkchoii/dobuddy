@@ -15,7 +15,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
 @Service
@@ -41,6 +43,8 @@ public class DashboardService {
         List<Goal> goals = goalRepository.findAllByUserIdOrderByCreatedAtAsc(userId);
 
         ProgressResponse progress = progressService.getProgress(userId);
+
+        List<LocalDate> achievedDates = progressService.getAchievedDates(userId, date);
 
         // 선택한 날짜의 태스크 조회
         List<Task> dailyTasks = taskRepository.findAllByGoalUserIdAndTaskDate(
@@ -77,6 +81,7 @@ public class DashboardService {
                 user.getFinalGoal(),
                 user.getNickname(),
                 date,
+                achievedDates,
                 progress.getWeeklyProgress(),
                 progress.getGoalProgress(),
                 dashboardGoals

@@ -145,10 +145,28 @@ export function getDemoDashboard(date = getToday()) {
     const { weeklyProgress, goalProgress } =
         calculateProgress(data.goals);
 
+    // 선택한 날짜가 속한 주의 시작일과 종료일
+    const { start, end } = getWeekRange(date);
+
+    // 완료된 태스크가 하나 이상 존재하는 날짜 조회
+    const achievedDates = [
+        ...new Set(
+            data.goals
+                .flatMap(goal => goal.tasks)
+                .filter(task =>
+                    task.isCompleted &&
+                    task.taskDate >= start &&
+                    task.taskDate <= end
+                )
+                .map(task => task.taskDate)
+        )
+    ].sort();
+
     return {
         finalGoal: data.finalGoal,
         nickname: data.nickname,
         selectedDate: date,
+        achievedDates,
         weeklyProgress,
         goalProgress,
         goals: data.goals.map(goal => ({

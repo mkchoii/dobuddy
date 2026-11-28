@@ -86,4 +86,13 @@ public class ProgressService {
                 goalProgress
         );
     }
+
+    public List<LocalDate> getAchievedDates(Integer userId, LocalDate date) {
+        LocalDate weekStart =
+                date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate weekEnd =
+                date.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
+
+        return taskRepository.findAchievedDates(userId, weekStart, weekEnd);
+    }
 }

@@ -57,3 +57,52 @@
     border-color: #000;
     color: #000;
 }
+
+.week-date-card strong {
+    position: relative;
+    isolation: isolate;
+}
+
+.week-date-card.achieved strong::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #9461FF80;
+
+    z-index: -1;
+}
+
+.week-calendar-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.week-calendar-title {
+    margin: 0;
+}
+
+.week-navigation-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.week-navigation-button img {
+    width: 12px;
+    height: 18px;
+    object-fit: contain;
+}

@@ -1,6 +1,12 @@
 import './WeekCalendar.css';
+import vectorLeftIcon from '../../assets/icons/vector-left.svg';
+import vectorRightIcon from '../../assets/icons/vector.svg';
 
-function WeekCalendar({ selectedDate, onSelectDate }) {
+function WeekCalendar({ 
+    selectedDate, 
+    achievedDates = [], 
+    onSelectDate 
+}) {
     const dayLabels = ['월', '화', '수', '목', '금', '토', '일'];
 
     const parseDate = (dateString) => {
@@ -17,7 +23,6 @@ function WeekCalendar({ selectedDate, onSelectDate }) {
     };
 
     const selected = parseDate(selectedDate);
-
     const jsDay = selected.getDay();
     const mondayOffset = jsDay === 0 ? -6 : 1 - jsDay;
 
@@ -36,16 +41,45 @@ function WeekCalendar({ selectedDate, onSelectDate }) {
     const month = thursday.getMonth() + 1;
     const weekNumber = Math.ceil(thursday.getDate() / 7);
 
+    // 이전·다음 주차 이동
+    const handleMoveWeek = (offset) => {
+        const nextDate = new Date(selected);
+        nextDate.setDate(selected.getDate() + offset * 7);
+
+        onSelectDate(formatDate(nextDate));
+    };
+
     return (
         <section className="week-calendar">
-            <h2 className="week-calendar-title">
-                {month}월 {weekNumber}주차
-            </h2>
+            <div className="week-calendar-heading">
+                <button
+                    type="button"
+                    className="week-navigation-button"
+                    onClick={() => handleMoveWeek(-1)}
+                    aria-label="이전 주"
+                >
+                    <img src={vectorLeftIcon} alt="" />
+                </button>
+
+                <h2 className="week-calendar-title">
+                    {month}월 {weekNumber}주차
+                </h2>
+
+                <button
+                    type="button"
+                    className="week-navigation-button"
+                    onClick={() => handleMoveWeek(1)}
+                    aria-label="다음 주"
+                >
+                    <img src={vectorRightIcon} alt="" />
+                </button>
+            </div>
 
             <div className="week-calendar-list">
                 {weekDates.map((date, index) => {
                     const dateString = formatDate(date);
                     const isSelected = dateString === selectedDate;
+                    const isAchieved = achievedDates.includes(dateString);
 
                     return (
                         <button
@@ -53,7 +87,7 @@ function WeekCalendar({ selectedDate, onSelectDate }) {
                             type="button"
                             className={`week-date-card ${
                                 isSelected ? 'selected' : ''
-                            }`}
+                            } ${isAchieved ? 'achieved' : ''}`}
                             onClick={() => onSelectDate(dateString)}
                         >
                             <span>{dayLabels[index]}</span>
