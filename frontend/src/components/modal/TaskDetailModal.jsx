@@ -1,5 +1,3 @@
-import { useRef } from 'react';
-
 import './TaskDetailModal.css';
 
 import SmallButton from '../common/SmallButton';
@@ -17,16 +15,6 @@ function TaskDetailModal({
     onClose,
 }) {
     const isTooLong = text.length > 20;
-    const dateInputRef = useRef(null);
-
-    const handleClickCalendar = () => {
-        if (dateInputRef.current?.showPicker) {
-            dateInputRef.current.showPicker();
-        } else {
-            dateInputRef.current?.focus();
-            dateInputRef.current?.click();
-        }
-    };
 
     const handleChangeDate = (e) => {
         const date = e.target.value;
@@ -71,23 +59,17 @@ function TaskDetailModal({
                                 onChange={(e) => onChangeText(e.target.value)}
                             />
 
-                            <button
-                                type="button"
-                                className="task-detail-modal-calendar-button"
-                                onClick={handleClickCalendar}
-                                aria-label="태스크 날짜 변경"
-                            >
-                                <img src={calendarIcon} alt="" />
-                            </button>
+                                <div className="task-detail-modal-calendar-button">
+                                    <img src={calendarIcon} alt="" />
 
-                            <input
-                                ref={dateInputRef}
-                                type="date"
-                                className="task-detail-modal-date-input"
-                                value={taskDate}
-                                onChange={handleChangeDate}
-                                aria-label="태스크 날짜"
-                            />
+                                    <input
+                                        type="date"
+                                        className="task-detail-modal-date-input"
+                                        value={taskDate}
+                                        onChange={handleChangeDate}
+                                        aria-label="태스크 날짜 변경"
+                                    />
+                                </div>
                             </div>
 
                             {isDateChanged && taskDate && (
