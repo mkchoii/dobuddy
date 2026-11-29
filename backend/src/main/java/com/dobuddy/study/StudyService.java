@@ -35,9 +35,6 @@ public class StudyService {
     private final StudyMemberGoalRepository studyMemberGoalRepository;
     private final TaskRepository taskRepository;
 
-    @Value("${open-chat.urls.LANGUAGE}")
-    private String languageOpenChatUrl;
-
     @Value("${open-chat.urls.CERTIFICATE}")
     private String certificateOpenChatUrl;
 

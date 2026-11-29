@@ -78,7 +78,7 @@ export async function updateTaskCompletion(taskId, isCompleted) {
     };
 }
 
-export async function updateTask(taskId, content) {
+export async function updateTask(taskId, content, taskDate) {
     const response = await apiFetch(
         `${API_BASE_URL}/tasks/${taskId}`,
         {
@@ -88,6 +88,7 @@ export async function updateTask(taskId, content) {
             },
             body: JSON.stringify({
                 content,
+                taskDate
             }),
         }
     );

@@ -105,3 +105,58 @@
     width: 71px;
     height: 30px;
 }
+
+.task-detail-modal-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.task-detail-modal-input {
+    width: 100%;
+    padding-right: 44px;
+    box-sizing: border-box;
+}
+
+.task-detail-modal-calendar-button {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.task-detail-modal-calendar-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* 실제 날짜 선택 input 숨기기 */
+.task-detail-modal-date-input {
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 변경된 날짜 안내 */
+.task-detail-modal-changed-date {
+    margin: 5px 5px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #acacac;
+    text-align: right;
+}

@@ -241,18 +241,30 @@ function DashboardPage() {
     };
 
     // 태스크 수정
-    const handleEditTask = async (taskId, content) => {
+    const handleEditTask = async (taskId, content, taskDate) => {
         const originalTask = dashboard.goals
             .flatMap(goal => goal.tasks)
             .find(task => task.taskId === taskId);
 
-        if (originalTask && content === originalTask.content) {
-            return true; 
+        if (!originalTask) {
+            return false; 
+        }
+
+         // 변경된 필드만 전달
+        const updatedContent =
+            content !== originalTask.content ? content : null;
+
+        const updatedTaskDate =
+            taskDate !== dashboard.selectedDate ? taskDate : null;
+
+        // 변경 사항이 없으면 API 호출 없이 모달 닫기
+        if (updatedContent === null && updatedTaskDate === null) {
+            return true;
         }
 
         // 데모 모드
         if (isDemo) {
-            updateDemoTask(taskId, content);
+            updateDemoTask(taskId, updatedContent, updatedTaskDate);
             refreshDemoDashboard();
 
             trackGuestAction({
@@ -264,28 +276,16 @@ function DashboardPage() {
         }
 
         try {
-            const data = await updateTask(taskId, content);
+            const data = await updateTask(taskId, updatedContent, updatedTaskDate);
 
             trackTaskUpdated(data);
 
-            setDashboard((prev) => ({
-                ...prev,
-                goals: prev.goals.map((goal) => ({
-                    ...goal,
-                    tasks: goal.tasks.map((task) =>
-                        task.taskId === data.taskId
-                            ? {
-                                ...task,
-                                content: data.content,
-                            }
-                            : task
-                    ),
-                })),
-            }));
+            await loadDashboard(dashboard.selectedDate);
 
             return true;
         } catch (error) {
-            if (handleApiError(error)) return;
+            if (handleApiError(error)) return false;
+
             console.error(error);
             return false;
         }

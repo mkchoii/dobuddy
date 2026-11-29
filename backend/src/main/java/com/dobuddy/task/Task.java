@@ -51,7 +51,15 @@ public class Task {
         this.content = content;
     }
 
-    public void updateContent(String content) {this.content = content;}
+    public void updateTask(String content, LocalDate taskDate) {
+        if (content != null) {
+            this.content = content;
+        }
+
+        if (taskDate != null) {
+            this.taskDate = taskDate;
+        }
+    }
 
     public void updateCompleted(boolean isCompleted, LocalDateTime now) {
         this.isCompleted = isCompleted;

@@ -30,34 +30,42 @@ function GoalGroupedTaskList({
 
     const [openTaskId, setOpenTaskId] = useState(null);
     const [taskText, setTaskText] = useState('');
+    const [taskDate, setTaskDate] = useState('');
+    const [originalTaskDate, setOriginalTaskDate] = useState('');
 
     const [isCreatingTask, setIsCreatingTask] = useState(false);
+
+    const isDateChanged = taskDate !== originalTaskDate;
 
     const handleClickTask = (task) => {
         setOpenTaskId(task.taskId);
         setTaskText(task.content);
+        setTaskDate(selectedDate);
+        setOriginalTaskDate(selectedDate);
     };
 
     const handleCloseTaskModal = () => {
         setOpenTaskId(null);
         setTaskText('');
+        setTaskDate('');
+        setOriginalTaskDate('');
     };
 
     const handleEditTask = async () => {
         const trimmedText = taskText.trim();
 
-        if (!trimmedText) {
+        if (!trimmedText || trimmedText.length > 20 || !taskDate) {
             return;
         }
 
         const success = await onEditTask(
             openTaskId,
-            trimmedText
+            trimmedText,
+            taskDate
         );
 
         if (success) {
-            setOpenTaskId(null);
-            setTaskText('');
+            handleCloseTaskModal();
         }
     };
 
@@ -69,8 +77,7 @@ function GoalGroupedTaskList({
         const success = await onDeleteTask(openTaskId);
 
         if (success) {
-            setOpenTaskId(null);
-            setTaskText('');
+            handleCloseTaskModal();
         }
     };
 
@@ -159,7 +166,10 @@ function GoalGroupedTaskList({
             {openTaskId !== null && (
                 <TaskDetailModal
                     text={taskText}
+                    taskDate={taskDate}
+                    isDateChanged={isDateChanged}
                     onChangeText={setTaskText}
+                    onChangeDate={setTaskDate}
                     onEdit={handleEditTask}
                     onDelete={handleDeleteTask}
                     onClose={handleCloseTaskModal}
