@@ -22,6 +22,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.LinkedHashMap;
 
 @Service
 @RequiredArgsConstructor
@@ -33,9 +34,6 @@ public class StudyService {
     private final UserRepository userRepository;
     private final StudyMemberGoalRepository studyMemberGoalRepository;
     private final TaskRepository taskRepository;
-
-    @Value("${open-chat.urls.LANGUAGE}")
-    private String languageOpenChatUrl;
 
     @Value("${open-chat.urls.CERTIFICATE}")
     private String certificateOpenChatUrl;
@@ -415,7 +413,6 @@ public class StudyService {
 
     private String getOpenChatUrl(Category category) {
         return switch (category) {
-            case LANGUAGE -> languageOpenChatUrl;
             case CERTIFICATE -> certificateOpenChatUrl;
             case INTERVIEW -> interviewOpenChatUrl;
             case PORTFOLIO -> portfolioOpenChatUrl;
@@ -463,24 +460,37 @@ public class StudyService {
                     Goal goal = memberGoal.getGoal();
 
                     List<Task> tasks =
-                            taskRepository.findAllByGoalIdAndTaskDateBetweenOrderByIsCompletedAscCreatedAtAsc(
+                            taskRepository.findAllByGoalIdAndTaskDateBetweenOrderByTaskDateAscIsCompletedAscCreatedAtAsc(
                                     goal.getId(),
                                     weekStart,
                                     weekEnd
                             );
-                    List<StudyMemberTaskResponse> taskResponses = tasks.stream()
-                            .map(task -> new StudyMemberTaskResponse(
-                                    task.getId(),
-                                    task.getContent(),
-                                    task.isCompleted()
-                            ))
-                            .toList();
-
+                    List<StudyMemberDailyTaskResponse> dailyTaskResponses =
+                            tasks.stream()
+                                    .collect(Collectors.groupingBy(
+                                            Task::getTaskDate,
+                                            LinkedHashMap::new,
+                                            Collectors.mapping(
+                                                    task -> new StudyMemberTaskResponse(
+                                                            task.getId(),
+                                                            task.getContent(),
+                                                            task.isCompleted()
+                                                    ),
+                                                    Collectors.toList()
+                                            )
+                                    ))
+                                    .entrySet()
+                                    .stream()
+                                    .map(entry -> new StudyMemberDailyTaskResponse(
+                                            entry.getKey(),
+                                            entry.getValue()
+                                    ))
+                                    .toList();
                     return new StudyMemberGoalResponse(
                             goal.getId(),
                             goal.getGoalName(),
                             goal.getCategory(),
-                            taskResponses
+                            dailyTaskResponses
                     );
                 })
                 .toList();

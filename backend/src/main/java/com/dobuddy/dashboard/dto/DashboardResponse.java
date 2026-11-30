@@ -13,6 +13,7 @@ public class DashboardResponse {
     private String finalGoal;
     private String nickname;
     private LocalDate selectedDate;
+    private List<LocalDate> achievedDates;
     private WeeklyProgressResponse weeklyProgress;
     private List<GoalProgressResponse> goalProgress;
     private List<DashboardGoalResponse> goals;

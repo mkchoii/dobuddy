@@ -1,6 +1,8 @@
 package com.dobuddy.task;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -35,9 +37,22 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
     long countByGoalId(Integer goalId);
     long countByGoalIdAndIsCompletedTrue(Integer goalId);
     boolean existsByGoalUserId(Integer userId);
-    List<Task> findAllByGoalIdAndTaskDateBetweenOrderByIsCompletedAscCreatedAtAsc(
+    List<Task> findAllByGoalIdAndTaskDateBetweenOrderByTaskDateAscIsCompletedAscCreatedAtAsc(
             Integer goalId,
             LocalDate weekStart,
             LocalDate weekEnd
+    );
+    @Query("""
+        SELECT DISTINCT t.taskDate
+        FROM Task t
+        WHERE t.goal.user.id = :userId
+          AND t.isCompleted = true
+          AND t.taskDate BETWEEN :weekStart AND :weekEnd
+        ORDER BY t.taskDate ASC
+        """)
+    List<LocalDate> findAchievedDates(
+            @Param("userId") Integer userId,
+            @Param("weekStart") LocalDate weekStart,
+            @Param("weekEnd") LocalDate weekEnd
     );
 }

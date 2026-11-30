@@ -13,5 +13,5 @@ public class StudyMemberGoalResponse {
     private Integer goalId;
     private String goalName;
     private Category category;
-    private List<StudyMemberTaskResponse> tasks;
+    private List<StudyMemberDailyTaskResponse> tasks;
 }

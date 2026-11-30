@@ -8,6 +8,13 @@ import checkboxEmptyIcon from '../../assets/icons/checkbox-empty.svg';
 import checkboxCheckedIcon from '../../assets/icons/checkbox-checked.svg';
 import SmallButton from '../common/SmallButton';
 
+function formatTaskDate(taskDate) {
+    const date = new Date(`${taskDate}T00:00:00`);
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+
+    return `${date.getDate()} ${days[date.getDay()]}`;
+}
+
 function StudyMemberDetailModal({ 
     member, 
     goals = [], 
@@ -72,25 +79,35 @@ function StudyMemberDetailModal({
                                 size='small'
                             />
                             <div className="study-member-modal-tasks">
-                                {(goal.tasks || [])
-                                .map((task) => (
+                                {(goal.tasks || []).map((dailyTask) => (
                                     <div
-                                        key={task.taskId}
-                                        className={`study-member-modal-task ${
-                                            task.completed ? 'completed' : ''
-                                        }`}
+                                        key={dailyTask.taskDate}
+                                        className="study-member-modal-task-group"
                                     >
-                                        <img
-                                            src={
-                                                task.completed
-                                                    ? checkboxCheckedIcon
-                                                    : checkboxEmptyIcon
-                                            }
-                                            alt=""
-                                            className="study-member-modal-checkbox"
-                                        />
+                                        <div className="study-member-modal-task-date">
+                                            {formatTaskDate(dailyTask.taskDate)}
+                                        </div>
 
-                                        <span>{task.content}</span>
+                                        {dailyTask.tasks.map((task) => (
+                                            <div
+                                                key={task.taskId}
+                                                className={`study-member-modal-task ${
+                                                    task.completed ? 'completed' : ''
+                                                }`}
+                                            >
+                                                <img
+                                                    src={
+                                                        task.completed
+                                                            ? checkboxCheckedIcon
+                                                            : checkboxEmptyIcon
+                                                    }
+                                                    alt=""
+                                                    className="study-member-modal-checkbox"
+                                                />
+
+                                                <span>{task.content}</span>
+                                            </div>
+                                        ))}
                                     </div>
                                 ))}
                             </div>

@@ -111,9 +111,23 @@ public class TaskService {
                         "태스크를 찾을 수 없습니다."
                 ));
 
+        if (request.getContent() == null && request.getTaskDate() == null) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "수정할 내용을 입력해주세요."
+            );
+        }
+
+        if (request.getContent() != null && request.getContent().isBlank()) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "태스크를 입력해주세요."
+            );
+        }
+
         Goal goal = task.getGoal();
 
-        task.updateContent(request.getContent());
+        task.updateTask(request.getContent(), request.getTaskDate());
 
         Task savedTask = taskRepository.save(task);
 

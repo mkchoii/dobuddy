@@ -105,3 +105,66 @@
     width: 71px;
     height: 30px;
 }
+
+.task-detail-modal-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.task-detail-modal-input {
+    width: 100%;
+    padding-right: 44px;
+    box-sizing: border-box;
+}
+
+.task-detail-modal-calendar-button {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.task-detail-modal-calendar-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.task-detail-modal-date-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 24px;
+    height: 24px;
+    min-width: 0;
+    max-width: 24px;
+    min-height: 0;
+    max-height: 24px;
+
+    box-sizing: border-box;
+    border: none;
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* 변경된 날짜 안내 */
+.task-detail-modal-changed-date {
+    margin: 5px 5px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #acacac;
+    text-align: right;
+}

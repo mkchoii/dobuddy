@@ -62,10 +62,25 @@
     margin-top: 7px;
 }
 
+.study-member-modal-task-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.study-member-modal-task-date {
+    font-size: 13px;
+    font-weight: 400;
+    color: #121212;
+
+    margin-bottom: 3px;
+    padding-left: 1px;
+}
+
 .study-member-modal-task {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
 
     min-height: 29px;
     padding: 4px 1px;
