@@ -35,15 +35,6 @@ public class StudyService {
     private final StudyMemberGoalRepository studyMemberGoalRepository;
     private final TaskRepository taskRepository;
 
-    @Value("${open-chat.urls.CERTIFICATE}")
-    private String certificateOpenChatUrl;
-
-    @Value("${open-chat.urls.INTERVIEW}")
-    private String interviewOpenChatUrl;
-
-    @Value("${open-chat.urls.PORTFOLIO}")
-    private String portfolioOpenChatUrl;
-
     public StudyResponse createStudy(StudyCreateRequest request) {
 
         Study study = new Study(
@@ -406,18 +397,8 @@ public class StudyService {
                 study.getCategory(),
                 studyMembers.size(),
                 study.getMaxMembers(),
-                getOpenChatUrl(study.getCategory()),
                 memberResponses
         );
-    }
-
-    private String getOpenChatUrl(Category category) {
-        return switch (category) {
-            case CERTIFICATE -> certificateOpenChatUrl;
-            case INTERVIEW -> interviewOpenChatUrl;
-            case PORTFOLIO -> portfolioOpenChatUrl;
-            default -> null;
-        };
     }
 
     public StudyMemberDetailResponse getStudyMemberDetail(Integer studyId, Integer studyMemberId, Integer userId, boolean isAdmin) {
@@ -626,17 +607,5 @@ public class StudyService {
         boolean canJoin = currentMembers < study.getMaxMembers();
 
         return new StudyAvailabilityResponse(canJoin);
-    }
-
-    @Transactional
-    public void updateChatPromoSeen(Integer userId) {
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(
-                        HttpStatus.NOT_FOUND,
-                        "사용자를 찾을 수 없습니다."
-                ));
-
-        user.setChatPromoSeen(true);
     }
 }
