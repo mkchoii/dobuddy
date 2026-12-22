@@ -27,7 +27,7 @@ public class Task {
 
     @Column(nullable = false)
     @NotBlank(message = "태스크 내용을 입력해주세요.")
-    @Size(max = 20, message = "태스크는 20자 이내로 입력해주세요.")
+    @Size(max = 30, message = "태스크는 30자 이내로 입력해주세요.")
     private String content;
 
     @Column(nullable = false)

@@ -1,9 +1,11 @@
-package com.dobuddy.goal.dto;
+package com.dobuddy.task.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.dobuddy.dashboard.dto.GoalProgressResponse;
 import com.dobuddy.dashboard.dto.WeeklyProgressResponse;
 import com.dobuddy.goal.Category;
+import com.dobuddy.mission.dto.PersonalMissionResponse;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -21,8 +23,11 @@ public class TaskCreateResponse {
     private String content;
     private LocalDateTime createdAt;
     private Boolean isCompleted;
-    private WeeklyProgressResponse weeklyProgress;
-    private List<GoalProgressResponse> goalProgress;
+
+    @JsonProperty("isMissionFirstAchieved")
+    private boolean missionFirstAchieved;
+
+    private PersonalMissionResponse personalMission;
 
     private Category category;
 

@@ -1,5 +1,6 @@
 package com.dobuddy.dashboard.dto;
 
+import com.dobuddy.mission.dto.PersonalMissionResponse;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -10,11 +11,8 @@ import java.util.List;
 @AllArgsConstructor
 public class DashboardResponse {
 
-    private String finalGoal;
-    private String nickname;
     private LocalDate selectedDate;
     private List<LocalDate> achievedDates;
-    private WeeklyProgressResponse weeklyProgress;
-    private List<GoalProgressResponse> goalProgress;
+    private PersonalMissionResponse personalMission;
     private List<DashboardGoalResponse> goals;
 }

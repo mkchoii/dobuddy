@@ -1,14 +1,21 @@
 package com.dobuddy.task;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import jakarta.persistence.LockModeType;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task, Integer> {
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select t from Task t where t.id = :taskId")
+    Optional<Task> findByIdForUpdate(@Param("taskId") Integer taskId);
 
     Optional<Task> findByIdAndGoalUserId(Integer taskId, Integer userId);
 
@@ -54,5 +61,35 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
             @Param("userId") Integer userId,
             @Param("weekStart") LocalDate weekStart,
             @Param("weekEnd") LocalDate weekEnd
+    );
+
+    @Query("""
+    SELECT COUNT(t)
+    FROM Task t
+    WHERE t.goal.user.id = :userId
+      AND t.taskDate BETWEEN :weekStart AND :weekEnd
+      AND t.createdAt >= :weekStartTime
+      AND t.createdAt < :weekEndTime
+    """)
+    int countCreatedTasks(
+            @Param("userId") Integer userId,
+            @Param("weekStart") LocalDate weekStart,
+            @Param("weekEnd") LocalDate weekEnd,
+            @Param("weekStartTime") LocalDateTime weekStartTime,
+            @Param("weekEndTime") LocalDateTime weekEndTime
+    );
+
+    @Query("""
+    SELECT COUNT(DISTINCT CAST(t.completedAt AS LocalDate))
+    FROM Task t
+    WHERE t.goal.user.id = :userId
+      AND t.isCompleted = true
+      AND t.completedAt >= :weekStartTime
+      AND t.completedAt < :weekEndTime
+    """)
+    int countCompletedDays(
+            @Param("userId") Integer userId,
+            @Param("weekStartTime") LocalDateTime weekStartTime,
+            @Param("weekEndTime") LocalDateTime weekEndTime
     );
 }

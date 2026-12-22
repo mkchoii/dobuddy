@@ -1,6 +1,5 @@
 package com.dobuddy.task;
 
-import com.dobuddy.goal.dto.TaskCreateResponse;
 import com.dobuddy.task.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

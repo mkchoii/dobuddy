@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Getter
 public class TaskUpdateRequest {
 
-    @Size(max=20, message = "태스크는 20자 이내로 입력해주세요.")
+    @Size(max=30, message = "태스크는 30자 이내로 입력해주세요.")
     private String content;
 
     private LocalDate taskDate;

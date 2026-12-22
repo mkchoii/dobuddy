@@ -1,22 +1,16 @@
 package com.dobuddy.task.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.dobuddy.dashboard.dto.GoalProgressResponse;
-import com.dobuddy.dashboard.dto.WeeklyProgressResponse;
 import com.dobuddy.goal.Category;
+import com.dobuddy.mission.dto.PersonalMissionResponse;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-
-import java.util.List;
 
 @Getter
 @AllArgsConstructor
 public class TaskDeleteResponse {
-
-    private WeeklyProgressResponse weeklyProgress;
-    private List<GoalProgressResponse> goalProgress;
-
     private Integer taskId;
+    private PersonalMissionResponse personalMission;
     private Integer goalId;
     private Category category;
 
