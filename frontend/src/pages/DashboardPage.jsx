@@ -3,14 +3,14 @@ import { updateFinalGoal } from '../api/userApi';
 import { createGoal, updateGoal, deleteGoal } from '../api/goalApi';
 
 import UserHeader from '../components/layout/UserHeader';
-import GoalSummaryCard from '../components/dashboard/GoalSummaryCard';
-import PersonalizedProgressCard from '../components/dashboard/PersonalizedProgressCard';
+import MissionCard from '../components/dashboard/MissionCard';
+// import PersonalizedProgressCard from '../components/dashboard/PersonalizedProgressCard';
 import WeekCalendar from '../components/dashboard/WeekCalendar';
 import TaskListCard from '../components/dashboard/TaskListCard';
 import FinalGoalEditModal from '../components/modal/FinalGoalEditModal';
 import GoalManagementModal from '../components/modal/GoalManagementModal';
 
-import vectorIcon from '../assets/icons/vector.svg';
+// import vectorIcon from '../assets/icons/vector.svg';
 import goalIcon from '../assets/icons/goal.svg';
 
 import {
@@ -26,7 +26,7 @@ import {
     trackApiRequestFailed, 
     trackGoalCreated, 
     trackGoalDeleted, 
-    trackGoalSummaryCardViewed, 
+    // trackGoalSummaryCardViewed, 
     trackGoalUpdated, 
     trackTaskCompleted, 
     trackTaskCompletedCanceled, 
@@ -51,11 +51,11 @@ import {
 
 function DashboardPage() {
     const [dashboard, setDashboard] = useState(null);
-    const [topCardMode, setTopCardMode] = useState('finalGoal');
+    /// const [topCardMode, setTopCardMode] = useState('finalGoal');
     const [isFinalGoalEditModalOpen, setIsFinalGoalEditModalOpen] = useState(false);
     const [isGoalManagementOpen, setIsGoalManagementOpen] = useState(false);
     const [finalGoalInput, setFinalGoalInput] = useState('');
-    const [selectedGoalId, setSelectedGoalId] = useState(null);
+    // const [selectedGoalId, setSelectedGoalId] = useState(null);
     const [error, setError] = useState(null);
 
     const isDemo = sessionStorage.getItem('isDemo') === 'true';
@@ -91,6 +91,7 @@ function DashboardPage() {
     };
 
     // 상단 카드 더보기
+    /*
     const handleClickMore = () => {
         if (topCardMode === 'finalGoal') {
             if (isDemo) {
@@ -118,7 +119,7 @@ function DashboardPage() {
         } else {
             setTopCardMode('finalGoal');
         }
-    };
+    }; */
 
     // 최종 목표 수정 팝업 열기
     const handleOpenFinalGoalEditPopup = () => {
@@ -578,6 +579,7 @@ function DashboardPage() {
                 <div className="dashboard-container">
 
                     <main className="dashboard-content">
+                        {/*
                         <button
                             type="button"
                             className="dashboard-more-button"
@@ -606,7 +608,9 @@ function DashboardPage() {
                                 goalProgress={dashboard.goalProgress}
                                 selectedGoalId={selectedGoalId}
                             />
-                        )}
+                        )} */}
+
+                        <MissionCard/>
 
                         <WeekCalendar
                             selectedDate={dashboard.selectedDate}

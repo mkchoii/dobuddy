@@ -22,7 +22,7 @@
 }
 
 /* 더보기 */
-
+/*
 .dashboard-more-button {
     width: 60px;
     height: 21px;
@@ -47,10 +47,10 @@
     width: 9px;
     height: 6px;
     object-fit: contain;
-}
+}*/
 
 /* 상단 카드 */
-
+/*
 .goal-summary-card {
     width: 100%;
     max-width: 395px;
@@ -62,7 +62,7 @@
     background-color: #ffffff;
     border: 1px solid #ececf1;
     border-radius: 8px;
-}
+} */
 
 .final-goal-section {
     position: relative;
