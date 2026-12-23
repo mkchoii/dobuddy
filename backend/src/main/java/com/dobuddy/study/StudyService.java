@@ -540,7 +540,7 @@ public class StudyService {
 
     public MyStudyResponse getMyStudy(Integer userId) {
 
-        User user = userRepository.findById(userId)
+        userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(
                         HttpStatus.NOT_FOUND,
                         "사용자를 찾을 수 없습니다."
@@ -550,7 +550,7 @@ public class StudyService {
                 .map(studyMember -> studyMember.getStudy().getId())
                 .orElse(null);
 
-        return new MyStudyResponse(studyId, user.isChatPromoSeen());
+        return new MyStudyResponse(studyId);
     }
 
     @Transactional

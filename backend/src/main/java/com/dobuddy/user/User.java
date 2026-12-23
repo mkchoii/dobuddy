@@ -59,7 +59,9 @@ public class User {
     @Column
     private Channel channel;
 
-    @Column(nullable = false)
+    // 기존 DB에 NOT NULL 컬럼이 있을 수 있어 회원 생성 호환성을 위해 매핑만 유지한다.
+    @Getter(lombok.AccessLevel.NONE)
+    @Column(name = "chat_promo_seen", nullable = false)
     private boolean chatPromoSeen = false;
 
     @PrePersist
@@ -92,5 +94,4 @@ public class User {
     public void setFirstTaskCreatedAt(LocalDateTime firstTaskCreatedAt) { this.firstTaskCreatedAt = firstTaskCreatedAt; }
     public void setFirstTaskCompletedAt(LocalDateTime firstTaskCompletedAt) { this.firstTaskCompletedAt = firstTaskCompletedAt; }
     public void setFirstStudyJoinedAt(LocalDateTime firstStudyJoinedAt) { this.firstStudyJoinedAt = firstStudyJoinedAt; }
-    public void setChatPromoSeen(boolean chatPromoSeen) { this.chatPromoSeen = chatPromoSeen; }
 }

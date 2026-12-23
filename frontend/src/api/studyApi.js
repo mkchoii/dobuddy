@@ -190,7 +190,6 @@ export async function updateStudy(studyId, { studyName, category, maxMembers }) 
 
     return response.json();
 }
-
 export async function deleteStudyMember(studyId, studyMemberId) {
     const response = await apiFetch(
         `${API_BASE_URL}/studies/${studyId}/members/${studyMemberId}`,
@@ -273,20 +272,4 @@ export async function getStudyAvailability(studyId) {
     }
 
     return response.json();
-}
-
-export async function updateChatPromoSeen() {
-    const response = await apiFetch(`${API_BASE_URL}/studies/me/chat-promo`,
-        {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            credentials: 'include',
-        }
-    );
-
-    if (!response.ok) {
-        throw new Error('스터디 홍보 팝업 노출 여부 수정에 실패했습니다.');
-    }
 }
