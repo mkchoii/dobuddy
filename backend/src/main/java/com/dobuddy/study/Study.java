@@ -39,13 +39,15 @@ public class Study {
         this.createdAt = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
     }
 
-    public Study(String studyName, Category category, Integer maxMembers) {
+    public Study(String studyName, Category category, Integer maxMembers, Short cohortNo) {
         this.studyName = studyName;
         this.category = category;
         this.maxMembers = maxMembers;
+        this.cohortNo = cohortNo;
     }
 
     public void updateStudyName(String studyName) { this.studyName = studyName; }
     public void updateCategory(Category category) { this.category = category; }
     public void updateMaxMembers(Integer maxMembers) { this.maxMembers = maxMembers; }
+    public void updateCohortNo(Short cohortNo) { this.cohortNo = cohortNo; }
 }

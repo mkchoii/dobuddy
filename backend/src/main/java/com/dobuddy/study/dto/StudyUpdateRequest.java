@@ -17,4 +17,8 @@ public class StudyUpdateRequest {
     @Min(value = 2, message = "정원은 2명 이상 20명 이하입니다.")
     @Max(value = 20, message = "정원은 2명 이상 20명 이하입니다.")
     private Integer maxMembers;
+
+    @Min(value = 1, message = "기수는 1부터 3까지 입력해주세요.")
+    @Max(value = 3, message = "기수는 1부터 3까지 입력해주세요.")
+    private Short cohortNo;
 }

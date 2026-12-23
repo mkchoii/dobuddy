@@ -1,6 +1,7 @@
 package com.dobuddy.study.dto;
 
 import com.dobuddy.goal.Category;
+import com.dobuddy.mission.dto.ChallengeMissionResponse;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -16,4 +17,5 @@ public class StudyDashboardResponse {
     private long currentMembers;
     private Integer maxMembers;
     private List<StudyMemberResponse> members;
+    private ChallengeMissionResponse challengeMission;
 }

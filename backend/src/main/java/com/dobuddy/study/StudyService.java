@@ -4,6 +4,7 @@ import com.dobuddy.BusinessException;
 import com.dobuddy.goal.Category;
 import com.dobuddy.goal.Goal;
 import com.dobuddy.goal.GoalRepository;
+import com.dobuddy.mission.MissionService;
 import com.dobuddy.study.dto.*;
 import com.dobuddy.task.Task;
 import com.dobuddy.task.TaskRepository;
@@ -34,13 +35,15 @@ public class StudyService {
     private final UserRepository userRepository;
     private final StudyMemberGoalRepository studyMemberGoalRepository;
     private final TaskRepository taskRepository;
+    private final MissionService missionService;
 
     public StudyResponse createStudy(StudyCreateRequest request) {
 
         Study study = new Study(
                 request.getStudyName(),
                 request.getCategory(),
-                request.getMaxMembers()
+                request.getMaxMembers(),
+                request.getCohortNo()
         );
 
         Study savedStudy = studyRepository.save(study);
@@ -51,7 +54,8 @@ public class StudyService {
                 savedStudy.getCategory(),
                 0,
                 savedStudy.getMaxMembers(),
-                savedStudy.getCreatedAt()
+                savedStudy.getCreatedAt(),
+                savedStudy.getCohortNo()
         );
     }
 
@@ -70,6 +74,10 @@ public class StudyService {
 
         if (request.getCategory() != null) {
             study.updateCategory(request.getCategory());
+        }
+
+        if (request.getCohortNo() != null) {
+            study.updateCohortNo(request.getCohortNo());
         }
 
         if (request.getMaxMembers() != null) {
@@ -95,7 +103,8 @@ public class StudyService {
                 savedStudy.getCategory(),
                 currentMembers,
                 savedStudy.getMaxMembers(),
-                savedStudy.getCreatedAt()
+                savedStudy.getCreatedAt(),
+                savedStudy.getCohortNo()
         );
     }
 
@@ -171,8 +180,9 @@ public class StudyService {
                     boolean alreadyJoined = userId != null
                             && studyMemberRepository.existsByStudyIdAndUserId(study.getId(), userId);
 
-                    // 가입 가능 조건 : 현재 가입인원 정원 미만, 같은 카테고리의 세부목표 보유, 이미 가입하지 않음
-                    boolean canJoin = currentMembers < study.getMaxMembers() && hasMatchingGoal && !alreadyJoined;
+                    // 기수가 있는 스터디에만 참여할 수 있다.
+                    boolean canJoin = study.getCohortNo() != null
+                            && currentMembers < study.getMaxMembers() && hasMatchingGoal && !alreadyJoined;
 
                     return new StudyListItemResponse(
                             study.getId(),
@@ -243,6 +253,11 @@ public class StudyService {
                         "USER_NOT_FOUND",
                         "사용자를 찾을 수 없습니다."
                 ));
+
+        if (study.getCohortNo() == null) {
+            throw new BusinessException(HttpStatus.FORBIDDEN, "STUDY_COHORT_REQUIRED",
+                    "기수가 없는 스터디에는 참여할 수 없습니다.");
+        }
 
         boolean isFirstStudy = user.getFirstStudyJoinedAt() == null;
 
@@ -367,8 +382,13 @@ public class StudyService {
         LocalDate weekEnd =
                 today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
-        // 2. 스터디 회원 조회
-        List<StudyMember> studyMembers = studyMemberRepository.findAllByStudyId(studyId);
+        // 2. 같은 기수 전체 멤버를 조회한다. 기수가 없는 스터디는 기존 범위를 유지한다.
+        List<StudyMember> studyMembers = study.getCohortNo() == null
+                ? studyMemberRepository.findAllByStudyId(studyId)
+                : studyMemberRepository.findAllByStudyCohortNo(study.getCohortNo());
+        long currentMembers = study.getCohortNo() == null
+                ? studyMembers.size()
+                : studyMemberRepository.countByStudyId(studyId);
 
         // 3. 각 회원의 정보 + 주간 달성률 계산
         List<StudyMemberResponse> memberResponses = studyMembers.stream()
@@ -383,10 +403,14 @@ public class StudyService {
                     return new StudyMemberResponse(
                             member.getId(),
                             studyMember.getId(),
+                            studyMember.getStudy().getId(),
+                            studyMember.getStudy().getCategory(),
                             member.getNickname(),
                             member.getProfileImageId(),
                             isMe,
-                            achievementRate
+                            achievementRate,
+                            StudyMemberResponse.PersonalMissionStatus.from(
+                                    missionService.getPersonalMission(member.getId()))
                     );
                 })
                 .toList();
@@ -395,9 +419,10 @@ public class StudyService {
                 study.getId(),
                 study.getStudyName(),
                 study.getCategory(),
-                studyMembers.size(),
+                currentMembers,
                 study.getMaxMembers(),
-                memberResponses
+                memberResponses,
+                missionService.getChallengeMission(study.getCohortNo())
         );
     }
 

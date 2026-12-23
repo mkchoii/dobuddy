@@ -92,4 +92,32 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
             @Param("weekStartTime") LocalDateTime weekStartTime,
             @Param("weekEndTime") LocalDateTime weekEndTime
     );
+
+    @Query("""
+        select sm.user.id from StudyMember sm, Task t
+        where sm.study.cohortNo = :cohortNo
+          and t.goal.user.id = sm.user.id
+          and t.taskDate between :weekStart and :weekEnd
+          and t.createdAt >= :weekStartTime and t.createdAt < :weekEndTime
+        group by sm.user.id
+        having count(distinct t.id) >= :target
+        """)
+    List<Integer> findCohortUsersAchievingCreateMission(
+            @Param("cohortNo") Short cohortNo,
+            @Param("weekStart") LocalDate weekStart,
+            @Param("weekEnd") LocalDate weekEnd,
+            @Param("weekStartTime") LocalDateTime weekStartTime,
+            @Param("weekEndTime") LocalDateTime weekEndTime,
+            @Param("target") long target);
+
+    @Query("""
+        select count(distinct t.id) from StudyMember sm, Task t
+        where sm.study.cohortNo = :cohortNo
+          and t.goal.user.id = sm.user.id
+          and t.isCompleted = true
+          and t.completedAt >= :weekStartTime and t.completedAt < :weekEndTime
+        """)
+    long countCohortCompletedTasks(@Param("cohortNo") Short cohortNo,
+                                   @Param("weekStartTime") LocalDateTime weekStartTime,
+                                   @Param("weekEndTime") LocalDateTime weekEndTime);
 }

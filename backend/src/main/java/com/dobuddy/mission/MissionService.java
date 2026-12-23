@@ -2,6 +2,7 @@ package com.dobuddy.mission;
 
 import com.dobuddy.mission.dto.PersonalMissionResponse;
 import com.dobuddy.mission.dto.MissionProgressResponse;
+import com.dobuddy.mission.dto.ChallengeMissionResponse;
 import com.dobuddy.task.TaskRepository;
 import com.dobuddy.study.StudyMemberRepository;
 import com.dobuddy.feed.FeedReactionRepository;
@@ -26,6 +27,34 @@ public class MissionService {
     private final StudyMemberRepository studyMemberRepository;
     private final FeedReactionRepository feedReactionRepository;
     private final MissionWeeklyResultRepository missionWeeklyResultRepository;
+
+    public ChallengeMissionResponse getChallengeMission(Short studyCohortNo) {
+        CohortPeriod period = cohortService.getCurrentPeriod();
+        if (studyCohortNo == null || period == null || studyCohortNo.intValue() != period.getCohortNo()) {
+            return null;
+        }
+
+        long participantCount = studyMemberRepository.countDistinctUsersByCohortNo(studyCohortNo);
+        if (participantCount == 0) {
+            return null;
+        }
+        int createTarget = getCreateTarget(period.getWeekIndex());
+        int createAchievers = taskRepository.findCohortUsersAchievingCreateMission(
+                studyCohortNo, period.getWeekStart(), period.getWeekEnd(),
+                period.getWeekStartTime(), period.getWeekEndTime(), createTarget).size();
+        long completedTasks = taskRepository.countCohortCompletedTasks(
+                studyCohortNo, period.getWeekStartTime(), period.getWeekEndTime());
+        int participants = Math.toIntExact(participantCount);
+        int completeTarget = Math.multiplyExact(participants, period.getWeekIndex() == 1 ? 3 : 4);
+        int completeCount = Math.toIntExact(completedTasks);
+
+        return new ChallengeMissionResponse(period.getCohortNo(), period.getWeekIndex(),
+                period.getWeekStart(), period.getWeekEnd(), participantCount, List.of(
+                new MissionProgressResponse(MissionKey.C1_CREATE, participants, createAchievers,
+                        createAchievers >= participants ? "COMPLETED" : "IN_PROGRESS"),
+                new MissionProgressResponse(MissionKey.C2_COMPLETE, completeTarget, completeCount,
+                        completeCount >= completeTarget ? "COMPLETED" : "IN_PROGRESS")));
+    }
 
     @Transactional
     public boolean recordCreatedTaskAchievement(Integer userId, LocalDate taskDate,
@@ -96,7 +125,7 @@ public class MissionService {
         LocalDateTime weekEndTime = period.getWeekEndTime();
 
         // 주차별 미션 목표 설정
-        int createTarget = weekIndex == 1 ? 3 : 5;
+        int createTarget = getCreateTarget(weekIndex);
         int completeTarget = weekIndex == 1 ? 2 : 3;
         int reactionTarget = weekIndex == 1 ? 4 : 6;
 
@@ -149,6 +178,10 @@ public class MissionService {
                 missions
         );
 
+    }
+
+    private int getCreateTarget(int weekIndex) {
+        return weekIndex == 1 ? 3 : 5;
     }
 
     private MissionProgressResponse buildMission(

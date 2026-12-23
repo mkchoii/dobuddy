@@ -16,4 +16,5 @@ public class StudyResponse {
     private long currentMembers;
     private Integer maxMembers;
     private LocalDateTime createdAt;
+    private Short cohortNo;
 }
