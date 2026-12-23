@@ -54,7 +54,7 @@ function GoalGroupedTaskList({
     const handleEditTask = async () => {
         const trimmedText = taskText.trim();
 
-        if (!trimmedText || trimmedText.length > 20 || !taskDate) {
+        if (!trimmedText || trimmedText.length > 30 || !taskDate) {
             return;
         }
 

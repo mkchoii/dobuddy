@@ -14,7 +14,7 @@ function TaskDetailModal({
     onDelete,
     onClose,
 }) {
-    const isTooLong = text.length > 20;
+    const isTooLong = text.length > 30;
 
     const handleChangeDate = (e) => {
         const date = e.target.value;
@@ -80,7 +80,7 @@ function TaskDetailModal({
 
                             {isTooLong && (
                                 <p className="task-detail-modal-error">
-                                    태스크는 20자 이내로 입력해주세요.
+                                    태스크는 30자 이내로 입력해주세요.
                                 </p>
                             )}
                         </div>

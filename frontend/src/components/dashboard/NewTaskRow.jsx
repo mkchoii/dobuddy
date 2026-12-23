@@ -42,8 +42,8 @@ function NewTaskRow({ onCreate, onCancel }) {
                     onChange={(e) => setContent(e.target.value)}
                     onKeyDown={handleKeyDown}
                     onBlur={handleSubmit}
-                    placeholder="태스크를 입력해주세요 (20자 이내)"
-                    maxLength={20}
+                    placeholder="태스크를 입력해주세요 (30자 이내)"
+                    maxLength={30}
                     enterKeyHint='done'
                     autoFocus
                 />
