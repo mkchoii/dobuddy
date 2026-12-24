@@ -85,3 +85,21 @@
     letter-spacing: 0.04em;
     text-align: right;
 }
+
+.study-member-missions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.study-member-mission-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e5e5e8;
+}
+
+.study-member-mission-dot.completed {
+    background: #7650ed;
+}

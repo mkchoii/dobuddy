@@ -1,0 +1,112 @@
+.challenge-mission-card {
+    width: 100%;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #ececf1;
+    border-radius: 18px;
+}
+
+.challenge-mission-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 60px;
+    padding: 16px 18px;
+    background: #2c273a;
+    color: #ffffff;
+}
+
+.challenge-mission-week {
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: #4a445f;
+    color: #d8cef6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.challenge-mission-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.challenge-mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    margin: 0;
+    padding: 18px;
+    list-style: none;
+}
+
+.challenge-mission-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.challenge-mission-check {
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+}
+
+.challenge-mission-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.challenge-mission-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.challenge-mission-label {
+    min-width: 0;
+    margin: 0;
+    color: #22212f;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.challenge-mission-label-completed {
+    color: #aaa7b5;
+    text-decoration: line-through;
+}
+
+.challenge-mission-count {
+    flex-shrink: 0;
+    color: #777384;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.challenge-mission-target {
+    color: #b6b2c0;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.challenge-mission-bar {
+    height: 7px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #efedf3;
+}
+
+.challenge-mission-progress {
+    height: 100%;
+    border-radius: inherit;
+    background: #9b7af7;
+}

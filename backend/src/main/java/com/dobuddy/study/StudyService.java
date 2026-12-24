@@ -434,18 +434,28 @@ public class StudyService {
                         "스터디를 찾을 수 없습니다."
                 ));
 
-        StudyMember studyMember = studyMemberRepository.findById(studyMemberId)
-                .orElseThrow(() -> new BusinessException(
-                        HttpStatus.NOT_FOUND,
-                        "스터디 회원을 찾을 수 없습니다."
-                ));
-
         if (!isAdmin && !studyMemberRepository.existsByStudyIdAndUserId(studyId, userId)) {
 
             throw new BusinessException(
                     HttpStatus.FORBIDDEN,
                     "스터디 멤버만 조회할 수 있습니다."
             );
+        }
+
+        StudyMember studyMember = studyMemberRepository.findById(studyMemberId)
+                .orElseThrow(() -> new BusinessException(
+                        HttpStatus.NOT_FOUND,
+                        "스터디 회원을 찾을 수 없습니다."
+                ));
+
+        if (!isAdmin) {
+            Study memberStudy = studyMember.getStudy();
+            boolean inScope = study.getCohortNo() == null
+                    ? studyId.equals(memberStudy.getId())
+                    : study.getCohortNo().equals(memberStudy.getCohortNo());
+            if (!inScope) {
+                throw new BusinessException(HttpStatus.FORBIDDEN, "조회할 수 없는 스터디 회원입니다.");
+            }
         }
 
         User user = studyMember.getUser();

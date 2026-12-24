@@ -23,6 +23,20 @@
     padding: 0 8px 50px;
 }
 
+.study-list-content .study-category-filter {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.study-list-content .category-chip,
+.study-list-content .study-all-chip {
+    flex-shrink: 0;
+    height: 27px;
+    font-size: 13px;
+}
+
 .study-list-description {
     margin: 8px 0 19px;
 

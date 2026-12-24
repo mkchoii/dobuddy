@@ -1,6 +1,19 @@
+.study-dashboard-screen {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.study-dashboard-screen > .header,
+.study-dashboard-screen > .navigation-bar {
+    flex-shrink: 0;
+}
+
 .study-dashboard-page {
     width: 100%;
-    min-height: 100dvh;
+    flex: 1;
+    min-height: 0;
     padding: 0 16px;
 
     display: flex;
@@ -12,7 +25,9 @@
 .study-dashboard-container {
     width: 100%;
     max-width: 430px;
-    min-height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 
     background: #f5f5f8;
 }
@@ -23,8 +38,26 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    padding: 0 8px 50px;
+    min-height: 0;
+    padding: 0 8px 16px;
     flex: 1;
+}
+
+.study-dashboard-content > .challenge-mission-card,
+.study-dashboard-tabs,
+.study-dashboard-button-row {
+    flex-shrink: 0;
+}
+
+.study-dashboard-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.study-dashboard-category-filter {
+    flex-shrink: 0;
 }
 
 .study-dashboard-button-row {
@@ -79,6 +112,76 @@
     width: 9px;
     height: 6px;
     object-fit: contain;
+}
+
+.study-dashboard-tabs {
+    display: flex;
+    gap: 2px;
+    margin-top: 12px;
+    padding: 3px;
+
+    background: #e9e8ed;
+    border-radius: 10px;
+}
+
+.study-dashboard-tab {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px;
+
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #99949a;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.study-dashboard-tab.selected {
+    background: #ffffff;
+    color: #17161b;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.study-dashboard-tab:focus-visible {
+    outline: 2px solid #8d6cf5;
+    outline-offset: -2px;
+}
+
+.study-dashboard-category-filter {
+    margin: 10px 5px 0;
+}
+
+.study-dashboard-category-filter .study-category-filter {
+    gap: 6px;
+}
+
+.study-dashboard-category-filter .category-chip,
+.study-dashboard-category-filter .study-all-chip {
+    height: 27px;
+    font-size: 13px;
+}
+
+.study-dashboard-feed-message,
+.study-dashboard-member-message {
+    margin: 20px 0;
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+}
+
+.study-feed-list {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 0;
+    gap: 8px;
+    margin-top: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 
 .study-dashboard-message {
@@ -171,4 +274,19 @@
 
     white-space: nowrap;
     text-decoration: none;
+}
+
+@media (max-height: 600px) {
+    .study-dashboard-screen {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .study-dashboard-page,
+    .study-dashboard-container,
+    .study-dashboard-content,
+    .study-dashboard-panel {
+        flex: none;
+    }
 }

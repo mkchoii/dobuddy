@@ -9,6 +9,11 @@ function StudyMemberRow({ member, onMemberClick }) {
     );
 
     const profileImage = profileImages[member.profileImageId];
+    const missionKeys = [
+        ['P1_CREATE', '태스크 생성'],
+        ['P2_COMPLETE', '태스크 달성'],
+        ['P3_REACTION', '응원'],
+    ];
 
     return (
         <div className="study-member-row">
@@ -47,6 +52,23 @@ function StudyMemberRow({ member, onMemberClick }) {
                     </span>
                 </div>
             </div>
+            {member.personalMission && (
+                <div
+                    className="study-member-missions"
+                    role="img"
+                    aria-label={missionKeys.map(([key, label]) =>
+                        `${label} ${member.personalMission[key] ? '완료' : '미완료'}`
+                    ).join(', ')}
+                >
+                    {missionKeys.map(([key]) => (
+                        <span
+                            key={key}
+                            className={`study-member-mission-dot${member.personalMission[key] ? ' completed' : ''}`}
+                            aria-hidden="true"
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

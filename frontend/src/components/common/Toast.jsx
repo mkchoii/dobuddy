@@ -5,7 +5,7 @@ import './Toast.css';
 
 const EXIT_DURATION = 200;
 
-function Toast({ message, onClose, duration = 2000 }) {
+function Toast({ message, onClose, duration = 2000, className = '' }) {
     const visibleDuration = Math.max(0, duration);
 
     useEffect(() => {
@@ -20,7 +20,7 @@ function Toast({ message, onClose, duration = 2000 }) {
     return (
         <div
             key={message}
-            className={`toast${onClose ? ' toast-auto-close' : ''}`}
+            className={`toast${onClose ? ' toast-auto-close' : ''}${className ? ` ${className}` : ''}`}
             style={{ '--toast-visible-duration': `${visibleDuration}ms` }}
             role="status"
             aria-live="polite"

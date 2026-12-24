@@ -1,0 +1,74 @@
+.study-feed-card {
+    flex-shrink: 0;
+    min-width: 0;
+    padding: 14px 14px 12px;
+
+    background: #ffffff;
+    border: 1px solid #ececf1;
+    border-radius: 10px;
+}
+
+.study-feed-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.study-feed-avatar {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.study-feed-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.study-feed-author-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.study-feed-author {
+    overflow: hidden;
+    color: #17161b;
+    font-size: 17px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.study-feed-time {
+    flex-shrink: 0;
+    color: #9b989f;
+    font-size: 11px;
+}
+
+.study-feed-text {
+    margin: 6px 0 0;
+    color: #17161b;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+.study-feed-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.study-feed-reaction-error {
+    margin: 8px 0 0;
+    color: #bf3f54;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
