@@ -2,6 +2,7 @@ package com.dobuddy.goal;
 
 import com.dobuddy.BusinessException;
 import com.dobuddy.goal.dto.*;
+import com.dobuddy.mission.MissionService;
 import com.dobuddy.study.StudyMemberGoal;
 import com.dobuddy.study.StudyMemberGoalRepository;
 import com.dobuddy.task.TaskRepository;
@@ -27,6 +28,7 @@ public class GoalService {
     private final UserRepository userRepository;
     private final TaskRepository taskRepository;
     private final StudyMemberGoalRepository studyMemberGoalRepository;
+    private final MissionService missionService;
 
     @Transactional
     public GoalCreateResponse createGoal(Integer userId, GoalCreateRequest request, HttpSession session) {
@@ -169,6 +171,12 @@ public class GoalService {
     @Transactional
     public GoalDeleteResponse deleteGoal(Integer userId, Integer goalId) {
 
+        userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> new BusinessException(
+                        HttpStatus.NOT_FOUND,
+                        "세부 목표를 찾을 수 없습니다."
+                ));
+
         Goal goal = goalRepository.findByIdAndUserId(goalId, userId)
                 .orElseThrow(() -> new BusinessException(
                         HttpStatus.NOT_FOUND,
@@ -201,13 +209,15 @@ public class GoalService {
 
         taskRepository.deleteAllByGoalId(goalId);
         goalRepository.delete(goal);
+        taskRepository.flush();
 
         return new GoalDeleteResponse(
                 goal.getId(),
                 goal.getCategory(),
                 goalCreatedDayCount,
                 taskCount,
-                completedTaskCount
+                completedTaskCount,
+                missionService.getPersonalMission(userId)
         );
     }
 }

@@ -1,0 +1,162 @@
+.personal-mission-card {
+    position: relative;
+    width: 100%;
+    max-width: 395px;
+    overflow: hidden;
+    padding: 18px;
+    border: 1px solid #ececf1;
+    border-radius: 18px;
+    background: #fff;
+    color: #22212f;
+}
+
+.personal-mission-watermark {
+    position: absolute;
+    right: -19px;
+    bottom: -37px;
+    width: 180px;
+    pointer-events: none;
+}
+
+.personal-mission-content {
+    position: relative;
+}
+
+.personal-mission-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.personal-mission-week {
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: #eee9ff;
+    color: #6d4bd0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.personal-mission-title {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.personal-mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.personal-mission-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.personal-mission-check {
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+}
+
+.personal-mission-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.personal-mission-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.personal-mission-label {
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+}
+
+.personal-mission-label-completed {
+    color: #aaa7b5;
+    text-decoration: line-through;
+}
+
+.personal-mission-count {
+    flex-shrink: 0;
+    color: #777384;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.personal-mission-target {
+    color: #b6b2c0;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.personal-mission-locked-label {
+    color: #a085ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.personal-mission-row-locked .personal-mission-label {
+    color: #c6c3cf;
+}
+
+.personal-mission-row-locked .personal-mission-check {
+    opacity: 0.5;
+}
+
+.personal-mission-bar {
+    height: 7px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #efedf3;
+}
+
+.personal-mission-progress {
+    height: 100%;
+    border-radius: inherit;
+    background: #9b7af7;
+}
+
+.personal-mission-button {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 26px;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #22202e;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.personal-mission-button:focus-visible {
+    outline: 3px solid #9b7af7;
+    outline-offset: 2px;
+}
+
+.personal-mission-empty {
+    margin: 0;
+    color: #777384;
+    font-size: 13px;
+    line-height: 1.5;
+}

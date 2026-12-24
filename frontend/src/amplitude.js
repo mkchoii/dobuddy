@@ -47,6 +47,7 @@ const GOAL_CATEGORY_MAP = {
     PORTFOLIO: 'resume_portfolio',
     CAREER_EXPLORATION: 'job_research',
     ACTIVITY_PROJECT: 'activity_project',
+    PROJECT: 'activity_project',
     STUDY: 'study'
 };
 
@@ -462,10 +463,6 @@ export const trackGuestAction = ({ action, page_name }) => {
         action,
         page_name
     });
-};
-
-export const trackOpenChatPopupViewed = () => {
-    trackEvent('OpenChatPopup_Viewed');
 };
 
 export const trackKakaoChatClicked = () => {

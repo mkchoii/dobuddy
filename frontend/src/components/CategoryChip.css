@@ -66,33 +66,23 @@ button.category-chip {
 }
 
 /* 대외활동·프로젝트 */
-.category-activity_project {
+.category-project {
     color: #E57779;
     background: rgba(229, 119, 121, 0.1);
 }
 
-.category-activity_project.selected {
+.category-project.selected {
     border-color: #E57779;
 }
 
 
 /* 전공 공부 */
 .category-study {
-    color: #46CF8B;
-    background: rgba(70, 207, 139, 0.1);
-}
-
-.category-study.selected {
-    border-color: #46CF8B;
-}
-
-/* 기타 공부 */
-.category-others {
     color: #908986;
     background: rgba(144, 137, 134, 0.1);
 }
 
-.category-others.selected {
+.category-study.selected {
     border-color: #908986;
 }
 

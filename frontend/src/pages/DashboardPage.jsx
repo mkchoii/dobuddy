@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { updateFinalGoal } from '../api/userApi';
 import { createGoal, updateGoal, deleteGoal } from '../api/goalApi';
 
 import UserHeader from '../components/layout/UserHeader';
-import MissionCard from '../components/dashboard/MissionCard';
+import PersonalMissionCard from '../components/dashboard/PersonalMissionCard';
+import Toast from '../components/common/Toast';
 // import PersonalizedProgressCard from '../components/dashboard/PersonalizedProgressCard';
 import WeekCalendar from '../components/dashboard/WeekCalendar';
 import TaskListCard from '../components/dashboard/TaskListCard';
@@ -51,12 +52,15 @@ import {
 
 function DashboardPage() {
     const [dashboard, setDashboard] = useState(null);
-    /// const [topCardMode, setTopCardMode] = useState('finalGoal');
     const [isFinalGoalEditModalOpen, setIsFinalGoalEditModalOpen] = useState(false);
     const [isGoalManagementOpen, setIsGoalManagementOpen] = useState(false);
     const [finalGoalInput, setFinalGoalInput] = useState('');
-    // const [selectedGoalId, setSelectedGoalId] = useState(null);
     const [error, setError] = useState(null);
+    const [missionToast, setMissionToast] = useState(null);
+    const closeMissionToast = useCallback(() => setMissionToast(null), []);
+    const showMissionToast = (message) => {
+        setMissionToast((previous) => ({ message, id: (previous?.id ?? 0) + 1 }));
+    };
 
     const isDemo = sessionStorage.getItem('isDemo') === 'true';
     const refreshDemoDashboard = (date = dashboard?.selectedDate) => {
@@ -89,37 +93,6 @@ function DashboardPage() {
     const handleSelectDate = (date) => {
         loadDashboard(date);
     };
-
-    // 상단 카드 더보기
-    /*
-    const handleClickMore = () => {
-        if (topCardMode === 'finalGoal') {
-            if (isDemo) {
-            trackGuestAction({
-                action: 'goalsummarycard_viewed',
-                page_name: 'DashboardPage'
-            });
-        } else {
-            trackGoalSummaryCardViewed();
-        }
-            
-            const goals = dashboard.goalProgress;
-
-            if (goals.length > 0) {
-                const randomIndex = Math.floor(
-                    Math.random() * goals.length
-                );
-
-                setSelectedGoalId(
-                    goals[randomIndex].goalId
-                );
-            }
-
-            setTopCardMode('personalized');
-        } else {
-            setTopCardMode('finalGoal');
-        }
-    }; */
 
     // 최종 목표 수정 팝업 열기
     const handleOpenFinalGoalEditPopup = () => {
@@ -191,6 +164,10 @@ function DashboardPage() {
                 !isCompleted
             );
 
+            if (data.isMissionFirstAchieved === true) {
+                showMissionToast('「태스크 달성」 개인 미션 완료 🎉');
+            }
+
             if (data.isNewlyCompleted) {
                 trackTaskCompleted(data);
             } else if (data.isNewlyCanceled) {
@@ -224,8 +201,7 @@ function DashboardPage() {
 
                 return {
                     ...prev,
-                    weeklyProgress: data.weeklyProgress,
-                    goalProgress: data.goalProgress,
+                    personalMission: data.personalMission,
                     achievedDates: [...achievedDates],
                     goals: updatedGoals,
                 };
@@ -315,9 +291,8 @@ function DashboardPage() {
             setDashboard((prev) => ({
                 ...prev,
 
-                // 달성률 갱신
-                weeklyProgress: data.weeklyProgress,
-                goalProgress: data.goalProgress,
+                // 개인 미션 갱신
+                personalMission: data.personalMission,
 
                 // 태스크 삭제
                 goals: prev.goals.map((goal) => ({
@@ -327,6 +302,9 @@ function DashboardPage() {
                     ),
                 })),
             }));
+
+            // 삭제 후 해당 주의 달성 날짜를 서버 기준으로 갱신한다.
+            await loadDashboard(dashboard.selectedDate);
 
             return true;
         } catch (error) {
@@ -364,12 +342,15 @@ function DashboardPage() {
 
             trackTaskCreated(data);
 
+            if (data.isMissionFirstAchieved === true) {
+                showMissionToast('「태스크 생성」 개인 미션 완료 🎉');
+            }
+
             setDashboard((prev) => ({
                 ...prev,
 
-                // 달성률 갱신
-                weeklyProgress: data.weeklyProgress,
-                goalProgress: data.goalProgress,
+                // 개인 미션 갱신
+                personalMission: data.personalMission,
 
                 // 태스크 추가
                 goals: prev.goals.map((goal) =>
@@ -424,19 +405,10 @@ function DashboardPage() {
                 goals: [
                     {
                         ...createdGoal,
+                        isLinked: false,
                         tasks: [],
                     },
                     ...prev.goals,
-                ],
-
-                goalProgress: [
-                    {
-                        goalId: createdGoal.goalId,
-                        goalName: createdGoal.goalName,
-                        category: createdGoal.category,
-                        achievementRate: null,
-                    },
-                    ...prev.goalProgress,
                 ],
             }));
 
@@ -499,16 +471,6 @@ function DashboardPage() {
                         }
                         : goal
                 ),
-
-                goalProgress: prev.goalProgress.map((goal) =>
-                    goal.goalId === goalId
-                        ? {
-                            ...goal,
-                            category: updatedGoal.category,
-                            goalName: updatedGoal.goalName,
-                        }
-                        : goal
-                ),
             }));
 
             return true;
@@ -546,14 +508,14 @@ function DashboardPage() {
             setDashboard((prev) => ({
                 ...prev,
 
+                personalMission: data.personalMission,
                 goals: prev.goals.filter(
                     (goal) => goal.goalId !== goalId
                 ),
-
-                goalProgress: prev.goalProgress.filter(
-                    (goal) => goal.goalId !== goalId
-                ),
             }));
+
+            // 삭제된 목표의 다른 날짜 태스크까지 반영해 해당 주의 달성 날짜를 갱신한다.
+            await loadDashboard(dashboard.selectedDate);
 
             return true;
         } catch (error) {
@@ -574,43 +536,15 @@ function DashboardPage() {
     return (
         <>
             <UserHeader />
+            {missionToast && (
+                <Toast key={missionToast.id} message={missionToast.message} onClose={closeMissionToast} duration={1000} />
+            )}
        
             <div className="dashboard-page">
                 <div className="dashboard-container">
 
                     <main className="dashboard-content">
-                        {/*
-                        <button
-                            type="button"
-                            className="dashboard-more-button"
-                            onClick={handleClickMore}
-                        >
-                            더보기
-
-                            <img
-                                src={vectorIcon}
-                                alt=""
-                                className="dashboard-more-icon"
-                            />
-                        </button>
-
-                        {topCardMode === 'finalGoal' ? (
-                            <GoalSummaryCard
-                                finalGoal={dashboard.finalGoal}
-                                weeklyProgress={dashboard.weeklyProgress}
-                                onClickEditIcon={
-                                    handleOpenFinalGoalEditPopup
-                                }
-                            />
-                        ) : (
-                            <PersonalizedProgressCard
-                                nickname={dashboard.nickname}
-                                goalProgress={dashboard.goalProgress}
-                                selectedGoalId={selectedGoalId}
-                            />
-                        )} */}
-
-                        <MissionCard/>
+                        <PersonalMissionCard personalMission={dashboard.personalMission} />
 
                         <WeekCalendar
                             selectedDate={dashboard.selectedDate}

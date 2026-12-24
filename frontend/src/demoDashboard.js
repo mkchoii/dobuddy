@@ -269,8 +269,8 @@ export function updateDemoTaskCompletion(taskId, isCompleted) {
     });
 }
 
-// 태스크 내용 수정
-export function updateDemoTask(taskId, content) {
+// 태스크 내용 및 날짜 수정
+export function updateDemoTask(taskId, content, taskDate) {
     mutateDemoData(data => {
         const task = data.goals
             .flatMap(goal => goal.tasks)
@@ -278,7 +278,13 @@ export function updateDemoTask(taskId, content) {
 
         if (!task) throw new Error('태스크를 찾을 수 없습니다.');
 
-        task.content = content;
+        if (content != null) {
+            task.content = content;
+        }
+
+        if (taskDate != null) {
+            task.taskDate = taskDate;
+        }
     });
 }
 
