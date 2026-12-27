@@ -164,7 +164,7 @@ export async function getStudyMemberDetail(studyId, studyMemberId) {
     return await response.json();
 }
 
-export async function updateStudy(studyId, { studyName, category, maxMembers }) {
+export async function updateStudy(studyId, { studyName, category, maxMembers, cohortNo }) {
     const response = await apiFetch(
         `${API_BASE_URL}/studies/${studyId}`,
         {
@@ -177,6 +177,7 @@ export async function updateStudy(studyId, { studyName, category, maxMembers }) 
                 studyName,
                 category,
                 maxMembers,
+                cohortNo,
             }),
         }
     );
@@ -212,7 +213,7 @@ export async function deleteStudyMember(studyId, studyMemberId) {
     return response.json();
 }
 
-export async function createStudy(studyName, category, maxMembers) {
+export async function createStudy(studyName, category, maxMembers, cohortNo = null) {
     const response = await apiFetch(`${API_BASE_URL}/studies`, {
         method: 'POST',
         headers: {
@@ -223,6 +224,7 @@ export async function createStudy(studyName, category, maxMembers) {
             studyName,
             category,
             maxMembers,
+            cohortNo,
         }),
     });
 

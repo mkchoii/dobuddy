@@ -8,6 +8,7 @@ import AdminHeader from '../components/layout/AdminHeader';
 import CategoryChip from '../components/CategoryChip';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
+import { handleApiError } from '../handleApiError';
 
 import vectorLeftIcon from '../assets/icons/vector-left.svg';
 
@@ -19,10 +20,12 @@ function AdminStudyCreatePage() {
     const [studyName, setStudyName] = useState('');
     const [category, setCategory] = useState('');
     const [maxMembers, setMaxMembers] = useState('10');
+    const [cohortNo, setCohortNo] = useState('');
 
     const [nameError, setNameError] = useState('');
     const [categoryError, setCategoryError] = useState('');
     const [membersError, setMembersError] = useState('');
+    const [cohortError, setCohortError] = useState('');
     const [error, setError] = useState('');
     const [isCreating, setIsCreating] = useState(false);
 
@@ -33,6 +36,7 @@ function AdminStudyCreatePage() {
         setNameError('');
         setCategoryError('');
         setMembersError('');
+        setCohortError('');
         setError('');
 
         let isValid = true;
@@ -57,17 +61,22 @@ function AdminStudyCreatePage() {
             isValid = false;
         }
 
+        if (!cohortNo) {
+            setCohortError('기수를 선택해 주세요.');
+            isValid = false;
+        }
+
         if (!isValid) return;
 
-                try {
+        try {
             setIsCreating(true);
             setError('');
 
-            await createStudy(name, category, members);
+            await createStudy(name, category, members, Number(cohortNo));
 
             navigate('/admin', { replace: true });
         } catch (err) {
-            if (handleApiError(error)) return;
+            if (handleApiError(err)) return;
             setError(err.message);
         } finally {
             setIsCreating(false);
@@ -156,6 +165,28 @@ function AdminStudyCreatePage() {
                                     }}
                                     errorMessage={membersError}
                                 />
+                            </div>
+
+                            <div className="admin-study-create-field">
+                                <label className="admin-study-create-label" htmlFor="study-cohort">
+                                    기수 선택
+                                </label>
+                                <select
+                                    id="study-cohort"
+                                    className="admin-study-create-select"
+                                    value={cohortNo}
+                                    onChange={(e) => {
+                                        setCohortNo(e.target.value);
+                                        setCohortError('');
+                                    }}
+                                    aria-invalid={Boolean(cohortError)}
+                                >
+                                    <option value="" disabled>기수를 선택해 주세요</option>
+                                    <option value="1">1기</option>
+                                    <option value="2">2기</option>
+                                    <option value="3">3기</option>
+                                </select>
+                                {cohortError && <p className="admin-study-create-error" role="alert">{cohortError}</p>}
                             </div>
                         </section>
 

@@ -18,4 +18,5 @@ public class StudyDashboardResponse {
     private Integer maxMembers;
     private List<StudyMemberResponse> members;
     private ChallengeMissionResponse challengeMission;
+    private Short cohortNo;
 }

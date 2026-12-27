@@ -35,6 +35,7 @@ function AdminStudyManagePage() {
     const [studyName, setStudyName] = useState('');
     const [category, setCategory] = useState('');
     const [maxMembers, setMaxMembers] = useState('');
+    const [cohortNo, setCohortNo] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
 
@@ -68,8 +69,9 @@ function AdminStudyManagePage() {
                 setStudyName(data.studyName);
                 setCategory(data.category);
                 setMaxMembers(String(data.maxMembers));
+                setCohortNo(data.cohortNo == null ? '' : String(data.cohortNo));
             } catch (err) {
-                if (handleApiError(error)) return;
+                if (handleApiError(err)) return;
                 if (!cancelled) {
                     setError(err.message);
                 }
@@ -117,11 +119,12 @@ function AdminStudyManagePage() {
                 studyName: name,
                 category,
                 maxMembers: members,
+                cohortNo: cohortNo === '' ? null : Number(cohortNo),
             });
 
             navigate('/admin', { replace: true });
         } catch (err) {
-            if (handleApiError(error)) return;
+            if (handleApiError(err)) return;
             setError(err.message);
         } finally {
             setIsSaving(false);
@@ -281,6 +284,20 @@ function AdminStudyManagePage() {
                                         errorMessage={membersError}
                                         className="admin-study-input"
                                     />
+
+                                    <label className="admin-study-cohort-field">
+                                        <span className="admin-study-cohort-label">기수 선택</span>
+                                        <select
+                                            className="admin-study-cohort-select"
+                                            value={cohortNo}
+                                            onChange={(e) => setCohortNo(e.target.value)}
+                                        >
+                                            {study.cohortNo == null && <option value="">기수 없음</option>}
+                                            <option value="1">1기</option>
+                                            <option value="2">2기</option>
+                                            <option value="3">3기</option>
+                                        </select>
+                                    </label>
 
                                     <Button
                                         onClick={handleUpdate}

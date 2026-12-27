@@ -87,8 +87,44 @@
 
 .admin-study-category-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.admin-study-category-list .category-chip {
+    flex-shrink: 0;
+    height: 27px;
+    font-size: 13px;
+}
+
+.admin-study-cohort-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 305px;
+}
+
+.admin-study-cohort-label {
+    padding-left: 4px;
+    font-size: 14px;
+    color: #000;
+}
+
+.admin-study-cohort-select {
+    width: 100%;
+    height: 50px;
+    padding: 0 40px 0 14px;
+    border: 2px solid #d9d9d9;
+    border-radius: 12px;
+    appearance: none;
+    background: #fff url('../assets/icons/chevron-down.svg') no-repeat right 16px center;
+    font: inherit;
+    font-size: 14px;
+    color: #000;
 }
 
 .admin-study-edit-card .button {

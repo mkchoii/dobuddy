@@ -422,7 +422,8 @@ public class StudyService {
                 currentMembers,
                 study.getMaxMembers(),
                 memberResponses,
-                missionService.getChallengeMission(study.getCohortNo())
+                missionService.getChallengeMission(study.getCohortNo()),
+                study.getCohortNo()
         );
     }
 
