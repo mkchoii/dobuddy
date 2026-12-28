@@ -2,14 +2,6 @@
     margin-top: 19px;
 }
 
-.week-calendar-title {
-    margin: 0 0 10px 4px;
-
-    font-size: 18px;
-    line-height: 22px;
-    font-weight: 600;
-}
-
 .week-calendar-list {
     width: 100%;
     max-width: 392px;
@@ -83,26 +75,4 @@
     align-items: center;
     gap: 6px;
     margin-bottom: 16px;
-}
-
-.week-calendar-title {
-    margin: 0;
-}
-
-.week-navigation-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-}
-
-.week-navigation-button img {
-    width: 12px;
-    height: 18px;
-    object-fit: contain;
 }

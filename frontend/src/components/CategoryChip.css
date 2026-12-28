@@ -37,12 +37,12 @@ button.category-chip {
 
 /* 자격증, 어학 */
 .category-certificate {
-    color: #7990F8;
+    color: var(--category-certificate-color);
     background: rgba(121, 144, 248, 0.1);
 }
 
 .category-certificate.selected {
-    border-color: #7990F8;
+    border-color: var(--category-certificate-color);
 }
 
 /* 면접 */
@@ -57,33 +57,33 @@ button.category-chip {
 
 /* 자기소개서·포트폴리오 */
 .category-portfolio {
-    color: #F1AF75;
+    color: var(--category-portfolio-color);
     background: rgba(241, 175, 117, 0.1);
 }
 
 .category-portfolio.selected {
-    border-color: #F1AF75;
+    border-color: var(--category-portfolio-color);
 }
 
 /* 대외활동·프로젝트 */
 .category-project {
-    color: #E57779;
+    color: var(--category-project-color);
     background: rgba(229, 119, 121, 0.1);
 }
 
 .category-project.selected {
-    border-color: #E57779;
+    border-color: var(--category-project-color);
 }
 
 
 /* 전공 공부 */
 .category-study {
-    color: #908986;
+    color: var(--category-study-color);
     background: rgba(144, 137, 134, 0.1);
 }
 
 .category-study.selected {
-    border-color: #908986;
+    border-color: var(--category-study-color);
 }
 
 .category-chip.small {
@@ -92,4 +92,18 @@ button.category-chip {
 
     font-size: 10px;
     line-height: 12px;
+}
+:root {
+    --category-certificate-color: #7990f8;
+    --category-certificate-color-dark: #435dcd;
+    --category-certificate-color-light: #aab9ff;
+    --category-portfolio-color: #f1af75;
+    --category-portfolio-color-dark: #c76e2a;
+    --category-portfolio-color-light: #ffd09e;
+    --category-project-color: #e57779;
+    --category-project-color-dark: #b83e50;
+    --category-project-color-light: #f5abad;
+    --category-study-color: #908986;
+    --category-study-color-dark: #5c5654;
+    --category-study-color-light: #c4bcb8;
 }

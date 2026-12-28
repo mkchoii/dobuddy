@@ -1,0 +1,171 @@
+.achievement-calendar {
+    margin-top: 28px;
+}
+
+.achievement-calendar > h2 {
+    margin: 0 0 10px 4px;
+    color: #17161b;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.achievement-calendar-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.achievement-calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 16px;
+}
+
+.achievement-calendar-heading h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.achievement-calendar-heading button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.achievement-calendar-heading button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.achievement-calendar-heading img {
+    width: 10px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.achievement-calendar-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.achievement-calendar-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(48px, 1.3fr);
+    align-items: center;
+    min-height: 37px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.achievement-calendar-row.best-week {
+    border-color: #9461ff;
+}
+
+.achievement-calendar-labels {
+    min-height: 24px;
+    color: #85818e;
+    font-size: 10px;
+}
+
+.achievement-calendar-cell {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.achievement-calendar-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: #17161b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.achievement-calendar-date-none,
+.achievement-calendar-date-future {
+    color: #85818e;
+}
+
+.achievement-calendar-date-not_achieved {
+    border-color: #d6d6d6;
+}
+
+.achievement-calendar-date-partial {
+    background: #c6afff;
+}
+
+.achievement-calendar-date-completed {
+    background: #9461ff;
+    color: #fff;
+}
+
+.achievement-calendar-date.today {
+    border: 2px solid #17161b;
+}
+
+.achievement-calendar-rate {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.achievement-calendar-star,
+.achievement-calendar-legend-best b {
+    color: #9461ff;
+}
+
+.achievement-calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: #85818e;
+    font-size: 10px;
+}
+
+.achievement-calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.achievement-calendar-legend i {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.achievement-calendar-legend-empty {
+    border: 1px solid #d6d6d6;
+}
+
+.achievement-calendar-legend-partial {
+    background: #c6afff;
+}
+
+.achievement-calendar-legend-completed {
+    background: #9461ff;
+}
+
+.achievement-calendar-legend-best {
+    margin-left: auto;
+}
+
+.achievement-calendar-legend-best b {
+    font-size: 17px;
+}

@@ -1,0 +1,67 @@
+.best-week-banner {
+    padding: 18px;
+    border-radius: 16px;
+    background: #eee5ff;
+}
+
+.best-week-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.best-week-icon {
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    border-radius: 10px;
+    background: #9461ff;
+    color: #fff;
+    font-size: 29px;
+}
+
+.best-week-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.best-week-caption,
+.best-week-details p {
+    color: #777384;
+    font-size: 11px;
+}
+
+.best-week-details > strong {
+    font-size: 14px;
+}
+
+.best-week-details p {
+    margin: 0;
+}
+
+.best-week-details p b {
+    color: #17161b;
+}
+
+.best-week-move {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border: 1px solid #9461ff;
+    border-radius: 9px;
+    background: #fff;
+    color: #9461ff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.best-week-move:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

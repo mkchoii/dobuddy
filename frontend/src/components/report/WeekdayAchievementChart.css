@@ -1,0 +1,145 @@
+.weekday-achievement {
+    margin-top: 28px;
+}
+
+.weekday-achievement h2 {
+    margin: 0 0 10px 4px;
+    color: #17161b;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.weekday-achievement-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.weekday-achievement-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 14px;
+    background: #eee5ff;
+}
+
+.weekday-achievement-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.weekday-achievement-summary span {
+    color: #85818e;
+    font-size: 12px;
+}
+
+.weekday-achievement-summary strong {
+    color: #8054ed;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.weekday-achievement-difference {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.weekday-achievement-difference strong {
+    font-size: 15px;
+}
+
+.weekday-achievement-chart {
+    display: flex;
+    gap: 3px;
+    margin: 40px 4px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.weekday-achievement-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.weekday-achievement-plot {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 112px;
+    border-bottom: 1px solid #d6d6d6;
+}
+
+.weekday-achievement-bar {
+    position: relative;
+    width: 60%;
+    max-width: 26px;
+    border-radius: 6px 6px 0 0;
+    background: #dfcfff;
+}
+
+.weekday-achievement-bar.highlighted {
+    background: #9461ff;
+}
+
+.weekday-achievement-value {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #555;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.weekday-achievement-bar.highlighted .weekday-achievement-value {
+    color: #9461ff;
+    font-weight: 600;
+}
+
+.weekday-achievement-previous {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    width: 100%;
+    border-top: 1px dashed #999;
+}
+
+.weekday-achievement-day {
+    color: #85818e;
+    font-size: 12px;
+}
+
+.weekday-achievement-legend {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    color: #85818e;
+    font-size: 10px;
+}
+
+.weekday-achievement-legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.weekday-achievement-legend-current {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #9461ff;
+}
+
+.weekday-achievement-legend-previous {
+    width: 18px;
+    border-top: 1px dashed #999;
+}

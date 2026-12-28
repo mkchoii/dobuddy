@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { updateFinalGoal } from '../api/userApi';
 import { createGoal, updateGoal, deleteGoal } from '../api/goalApi';
 
@@ -13,6 +14,7 @@ import GoalManagementModal from '../components/modal/GoalManagementModal';
 
 // import vectorIcon from '../assets/icons/vector.svg';
 import goalIcon from '../assets/icons/goal.svg';
+import barChartIcon from '../assets/icons/bar-chart.svg';
 
 import {
     getDashboard,
@@ -51,6 +53,7 @@ import {
 } from '../demoDashboard';
 
 function DashboardPage() {
+    const navigate = useNavigate();
     const [dashboard, setDashboard] = useState(null);
     const [isFinalGoalEditModalOpen, setIsFinalGoalEditModalOpen] = useState(false);
     const [isGoalManagementOpen, setIsGoalManagementOpen] = useState(false);
@@ -550,6 +553,12 @@ function DashboardPage() {
                             selectedDate={dashboard.selectedDate}
                             achievedDates={dashboard.achievedDates ?? []}
                             onSelectDate={handleSelectDate}
+                            headerAction={(
+                                <button type="button" className="week-report-button" onClick={() => navigate('/report')}>
+                                    <img src={barChartIcon} className="week-report-icon" alt="" />
+                                    주간 리포트
+                                </button>
+                            )}
                         />
 
                         <button

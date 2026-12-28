@@ -1,0 +1,276 @@
+.weekly-summary-card {
+    width: 100%;
+    padding: 24px 20px 20px;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.weekly-summary-heading,
+.weekly-summary-rate-heading,
+.weekly-summary-goal-heading,
+.weekly-summary-goal-details {
+    display: flex;
+    align-items: center;
+}
+
+.weekly-summary-heading,
+.weekly-summary-rate-heading {
+    justify-content: space-between;
+}
+
+.weekly-summary-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.weekly-summary-heading > span {
+    color: #888;
+    font-size: 12px;
+}
+
+.weekly-summary-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.weekly-summary-stat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px 12px 10px;
+    border-radius: 14px;
+    background: #f5f4f9;
+}
+
+.weekly-summary-stat > span {
+    color: #85818e;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.weekly-summary-stat strong {
+    font-size: 29px;
+    line-height: 1;
+}
+
+.weekly-summary-stat small {
+    font-size: 13px;
+}
+
+.weekly-summary-completed {
+    color: #9461ff;
+}
+
+.weekly-summary-rate-heading {
+    margin-top: 22px;
+}
+
+.weekly-summary-rate-heading h3,
+.weekly-summary-goals h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.weekly-summary-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #9461ff;
+    font: inherit;
+    font-size: 24px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.weekly-summary-toggle img {
+    width: 14px;
+    height: 9px;
+    object-fit: contain;
+    filter: invert(49%) sepia(68%) saturate(2400%) hue-rotate(232deg) brightness(102%);
+}
+
+.weekly-summary-no-rate {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.weekly-summary-track {
+    height: 9px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #efedf5;
+}
+
+.weekly-summary-fill,
+.weekly-summary-goal-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #9461ff;
+}
+
+.weekly-summary-hint {
+    margin: 12px 0 0;
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+}
+
+.weekly-summary-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    color: #888;
+    font-size: 12px;
+}
+
+.weekly-summary-comparison-chip,
+.weekly-summary-goal-difference {
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #eee5ff;
+    color: #8054ed;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.weekly-summary-goals-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 250ms ease;
+}
+
+.weekly-summary-goals-panel.expanded {
+    grid-template-rows: 1fr;
+}
+
+.weekly-summary-goals-clip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.weekly-summary-goals {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e6e6e6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weekly-summary-goals-panel {
+        transition: none;
+    }
+}
+
+.weekly-summary-goal {
+    margin-top: 20px;
+}
+
+.weekly-summary-goal-heading {
+    gap: 10px;
+    min-width: 0;
+}
+
+.weekly-summary-goal-heading .category-chip {
+    height: 24px;
+    font-size: 12px;
+}
+
+.weekly-summary-goal-name {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.weekly-summary-linked {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: #eee5ff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.weekly-summary-linked img {
+    width: 11px;
+    height: 11px;
+}
+
+.weekly-summary-goal-details {
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.weekly-summary-goal-details > strong {
+    font-size: 20px;
+}
+
+.weekly-summary-goal-difference {
+    background: color-mix(in srgb, var(--goal-color) 16%, white);
+    color: var(--goal-color);
+}
+
+.weekly-summary-goal-count {
+    margin-left: auto;
+    color: #888;
+    font-size: 11px;
+    text-align: right;
+}
+
+.weekly-summary-goal-count b {
+    color: #17161b;
+}
+
+.weekly-summary-goal-fill {
+    background: var(--goal-color);
+}
+
+.weekly-summary-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 24px 12px 12px;
+    border-radius: 14px;
+    background: #f5f4f9;
+    text-align: center;
+}
+
+.weekly-summary-empty strong {
+    font-size: 15px;
+}
+
+.weekly-summary-empty p {
+    margin: 0;
+    color: #888;
+    font-size: 11px;
+}
+
+.weekly-summary-empty button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: #9461ff;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}

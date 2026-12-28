@@ -64,6 +64,20 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
     );
 
     @Query("""
+        SELECT t.completedAt
+        FROM Task t
+        WHERE t.goal.user.id = :userId
+          AND t.isCompleted = true
+          AND t.completedAt >= :startTime
+          AND t.completedAt < :endTime
+        """)
+    List<LocalDateTime> findCompletionTimes(
+            @Param("userId") Integer userId,
+            @Param("startTime") LocalDateTime startTime,
+            @Param("endTime") LocalDateTime endTime
+    );
+
+    @Query("""
     SELECT COUNT(t)
     FROM Task t
     WHERE t.goal.user.id = :userId

@@ -10,6 +10,7 @@ import SignupCompletePage from './pages/SignupCompletePage';
 import MyPage from './pages/MyPage';
 import PasswordChangePage from './pages/PasswordChangePage';
 import DashboardPage from './pages/DashboardPage';
+import WeeklyReportPage from './pages/WeeklyReportPage';
 import StudyPage from './pages/StudyPage';
 import StudyListPage from './pages/StudyListPage';
 import AdminStudyListPage from './pages/AdminStudyListPage';
@@ -36,6 +37,7 @@ function App() {
                 <Route element={<DemoLayout />}>
                     <Route path="/goal-setting" element={<GoalSettingPage />} />
                     <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/report" element={<WeeklyReportPage />} />
                     <Route path="/study/*" element={<StudyPage />} />
                 </Route>
                 

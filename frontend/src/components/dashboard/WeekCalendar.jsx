@@ -1,11 +1,11 @@
 import './WeekCalendar.css';
-import vectorLeftIcon from '../../assets/icons/vector-left.svg';
-import vectorRightIcon from '../../assets/icons/vector.svg';
+import WeekNavigator from '../common/WeekNavigator';
 
 function WeekCalendar({ 
     selectedDate, 
     achievedDates = [], 
-    onSelectDate 
+    onSelectDate,
+    headerAction,
 }) {
     const dayLabels = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -52,27 +52,12 @@ function WeekCalendar({
     return (
         <section className="week-calendar">
             <div className="week-calendar-heading">
-                <button
-                    type="button"
-                    className="week-navigation-button"
-                    onClick={() => handleMoveWeek(-1)}
-                    aria-label="이전 주"
-                >
-                    <img src={vectorLeftIcon} alt="" />
-                </button>
-
-                <h2 className="week-calendar-title">
-                    {month}월 {weekNumber}주차
-                </h2>
-
-                <button
-                    type="button"
-                    className="week-navigation-button"
-                    onClick={() => handleMoveWeek(1)}
-                    aria-label="다음 주"
-                >
-                    <img src={vectorRightIcon} alt="" />
-                </button>
+                <WeekNavigator
+                    label={`${month}월 ${weekNumber}주차`}
+                    onPrevious={() => handleMoveWeek(-1)}
+                    onNext={() => handleMoveWeek(1)}
+                />
+                {headerAction}
             </div>
 
             <div className="week-calendar-list">

@@ -1,0 +1,35 @@
+.week-navigator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.week-navigator-title {
+    margin: 0;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 600;
+}
+
+.week-navigation-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.week-navigation-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.week-navigation-button img {
+    width: 12px;
+    height: 18px;
+    object-fit: contain;
+}
