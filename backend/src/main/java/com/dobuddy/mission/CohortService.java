@@ -17,7 +17,7 @@ public class CohortService {
             ZoneId.of("Asia/Seoul");
 
     private static final LocalDate COHORT_START_DATE =
-            LocalDate.of(2026, 12, 21);
+            LocalDate.of(2026, 12, 28);
 
     private static final int TOTAL_COHORTS = 3;
     private static final int WEEKS_PER_COHORT = 2;
