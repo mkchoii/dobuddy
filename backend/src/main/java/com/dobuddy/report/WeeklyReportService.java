@@ -97,7 +97,7 @@ public class WeeklyReportService {
             throw new BusinessException(HttpStatus.SERVICE_UNAVAILABLE, "주간 리포트 집계가 아직 완료되지 않았습니다.");
         }
 
-        Map<LocalDate, WeekCounts> weekCache = new HashMap<>();
+        Map<LocalDate, WeekCounts> weekCache = loadClosedWeeks(userId, firstWeekStart, currentWeekStart);
         WeekCounts selected = getCachedWeekCounts(weekCache, userId, selectedWeekStart, currentWeekStart);
         LocalDate previousWeekStart = selectedWeekStart.minusWeeks(1);
         WeekCounts previous = !previousWeekStart.isBefore(firstWeekStart)
@@ -234,6 +234,63 @@ public class WeeklyReportService {
         return weekCache.computeIfAbsent(weekStart, week -> getWeekCounts(userId, week, currentWeekStart));
     }
 
+    private Map<LocalDate, WeekCounts> loadClosedWeeks(Integer userId, LocalDate firstWeekStart,
+                                                       LocalDate currentWeekStart) {
+        Set<LocalDate> savedWeeks = Set.copyOf(jdbcTemplate.queryForList("""
+                SELECT week_start FROM weekly_snapshot_runs
+                WHERE status = 'SUCCESS' AND week_start >= ? AND week_start < ?
+                """, LocalDate.class, firstWeekStart, currentWeekStart));
+        for (LocalDate week = firstWeekStart; week.isBefore(currentWeekStart); week = week.plusWeeks(1)) {
+            if (!savedWeeks.contains(week)) {
+                throw new BusinessException(HttpStatus.SERVICE_UNAVAILABLE, "해당 주의 스냅샷을 확인할 수 없습니다.");
+            }
+        }
+
+        Map<LocalDate, List<ReportTask>> tasksByWeek = new HashMap<>();
+        jdbcTemplate.query("""
+                SELECT t.week_start, t.goal_id, t.task_date,
+                       COALESCE(last_log.action = 'complete', false) AS completed
+                FROM weekly_snapshot_tasks t
+                JOIN weekly_snapshot_goals g ON g.week_start = t.week_start AND g.goal_id = t.goal_id
+                LEFT JOIN LATERAL (
+                    SELECT l.action FROM task_completion_log l
+                    WHERE l.user_id = ? AND l.task_id = t.task_id
+                      AND l.occurred_at < t.week_start + INTERVAL '7 days'
+                    ORDER BY l.occurred_at DESC, l.id DESC LIMIT 1
+                ) last_log ON true
+                WHERE g.user_id = ? AND t.week_start >= ? AND t.week_start < ?
+                  AND t.task_date >= t.week_start AND t.task_date < t.week_start + INTERVAL '7 days'
+                """, rs -> {
+            LocalDate week = rs.getDate("week_start").toLocalDate();
+            tasksByWeek.computeIfAbsent(week, ignored -> new ArrayList<>()).add(
+                    new ReportTask(rs.getInt("goal_id"), rs.getDate("task_date").toLocalDate(),
+                            rs.getBoolean("completed")));
+        }, userId, userId, firstWeekStart, currentWeekStart);
+
+        Map<LocalDate, List<LocalDateTime>> completionsByWeek = new HashMap<>();
+        jdbcTemplate.query("""
+                SELECT occurred_at FROM (
+                    SELECT action, occurred_at,
+                           LEAD(occurred_at) OVER (PARTITION BY task_id ORDER BY occurred_at, id) AS next_at
+                    FROM task_completion_log
+                    WHERE user_id = ? AND occurred_at < ?
+                ) logs
+                WHERE action = 'complete' AND occurred_at >= ?
+                  AND (next_at IS NULL OR next_at >= date_trunc('week', occurred_at) + INTERVAL '7 days')
+                """, rs -> {
+            LocalDateTime completedAt = rs.getTimestamp("occurred_at").toLocalDateTime();
+            LocalDate week = completedAt.toLocalDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+            completionsByWeek.computeIfAbsent(week, ignored -> new ArrayList<>()).add(completedAt);
+        }, userId, currentWeekStart.atStartOfDay(), firstWeekStart.atStartOfDay());
+
+        Map<LocalDate, WeekCounts> weeks = new HashMap<>();
+        for (LocalDate week = firstWeekStart; week.isBefore(currentWeekStart); week = week.plusWeeks(1)) {
+            weeks.put(week, makeWeekCounts(tasksByWeek.getOrDefault(week, List.of()),
+                    completionsByWeek.getOrDefault(week, List.of())));
+        }
+        return weeks;
+    }
+
     private ReportData.WeekdayAchievement buildWeekdayAchievement(WeekCounts selected, WeekCounts previous) {
         Map<DayOfWeek, Long> currentCounts = countByWeekday(selected.completionTimes());
         boolean hasPreviousData = previous != null
@@ -339,6 +396,10 @@ public class WeeklyReportService {
                     userId, weekEnd.plusDays(1).atStartOfDay(), weekStart.atStartOfDay());
         }
 
+        return makeWeekCounts(tasks, completionTimes);
+    }
+
+    private WeekCounts makeWeekCounts(List<ReportTask> tasks, List<LocalDateTime> completionTimes) {
         Map<Integer, GoalCounts> byGoal = tasks.stream().collect(Collectors.groupingBy(
                 ReportTask::goalId,
                 Collectors.collectingAndThen(Collectors.toList(), goalTasks -> new GoalCounts(
